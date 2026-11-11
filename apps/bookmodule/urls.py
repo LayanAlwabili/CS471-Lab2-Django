@@ -35,4 +35,7 @@ urlpatterns = [
     path('html5/tables', views.lab5_tables, name='books.lab5_tables'),
     # Lab 6 - Task 1: Search Form
     path('search', views.search_books, name='books.search'),
+    # Lab 7 - Simple Query
+    path('simple/query', views.simple_query, name='books.simple_query'),
+    path('complex/query', views.complex_query, name='books.complex_query'),
 ]
