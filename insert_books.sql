@@ -1,6 +1,9 @@
 -- SQLite
-INSERT INTO bookmodule_book (title, author, price, edition)
-VALUES
-('Continuous Delivery', 'J.Humble and D. Farley', 120.00, 3),
-('Reversing: Secrets of Reverse Engineer', 'E. Eilam', 97.00, 2),
-('The Hundred-Page Machine Learning Book', 'Andriy Burkov', 100.00, 4);
+DELETE FROM bookmodule_book
+WHERE id NOT IN (
+    SELECT MIN(id)
+    FROM bookmodule_book
+    GROUP BY title, author, price, edition
+);
+
+SELECT * FROM bookmodule_book;
