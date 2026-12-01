@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lab 9 - Task 1</title>
+</head>
+<body>
+
+    <h1>Book Availability</h1>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Book Title</th>
+            <th>Quantity</th>
+            <th>Availability (%)</th>
+        </tr>
+
+        {% for book in books %}
+        <tr>
+            <td>{{ book.title }}</td>
+            <td>{{ book.quantity }}</td>
+            <td>{{ book.availability|floatformat:2 }}%</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>

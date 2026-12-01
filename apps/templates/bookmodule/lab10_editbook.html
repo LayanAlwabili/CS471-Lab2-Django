@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lab 10 - Edit Book</title>
+</head>
+<body>
+
+    <h1>Edit Book</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Title:</label>
+        <input type="text" name="title"
+               value="{{ book.title }}" required>
+        <br><br>
+
+        <label>Author:</label>
+        <input type="text" name="author"
+               value="{{ book.author }}" required>
+        <br><br>
+
+        <label>Price:</label>
+        <input type="number" name="price" step="0.01"
+               value="{{ book.price }}" required>
+        <br><br>
+
+        <label>Edition:</label>
+        <input type="number" name="edition"
+               value="{{ book.edition }}" required>
+        <br><br>
+
+        <button type="submit">Update Book</button>
+
+    </form>
+
+    <br>
+
+    <a href="/books/lab9_part1/listbooks">Back to Books</a>
+
+</body>
+</html>

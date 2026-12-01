@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lab 9 - Task 3</title>
+</head>
+<body>
+
+    <h1>Oldest Book for Each Publisher</h1>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Publisher Name</th>
+            <th>Oldest Book</th>
+            <th>Publication Date</th>
+        </tr>
+
+        {% for publisher in publishers %}
+        <tr>
+            <td>{{ publisher.name }}</td>
+            <td>{{ publisher.oldest_title }}</td>
+            <td>{{ publisher.oldest_date|date:"Y-m-d" }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>
