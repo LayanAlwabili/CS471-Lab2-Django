@@ -1,0 +1,14 @@
+{% if user.is_authenticated %}
+
+<p>Welcome, {{ user.username }}</p>
+
+<form method="post" action="/users/logout">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>
+
+<hr>
+
+{% endif %}
+
+{% include 'bookmodule/messages.html' %}

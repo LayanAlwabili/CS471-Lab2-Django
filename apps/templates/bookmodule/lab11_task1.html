@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lab 11 - Task 1</title>
+</head>
+<body>
+
+{% include 'bookmodule/logout.html' %}
+
+<h1>Task 1 - Students</h1>
+
+<h2>Add Address</h2>
+<form method="post" action="address/add/">
+    {% csrf_token %}
+    <input type="text" name="city" placeholder="City" required>
+    <button type="submit">Add Address</button>
+</form>
+
+<h2>Add Student</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Add Student</button>
+</form>
+
+<h2>Students List</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Address</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for student in students %}
+    <tr>
+        <td>{{ student.name }}</td>
+        <td>{{ student.age }}</td>
+        <td>{{ student.address.city }}</td>
+        <td>
+            <a href="edit/{{ student.id }}/">Edit</a>
+            <form method="post" action="delete/{{ student.id }}/" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

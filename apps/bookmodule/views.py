@@ -11,6 +11,19 @@ from .models import Publisher, Book
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Book
 from .forms import BookForm
+from django.db.models import Sum, F, FloatField, ExpressionWrapper
+from django.shortcuts import render
+from .models import Book
+from django.shortcuts import render, redirect, get_object_or_404
+from .models import Student, Address, Student2, Address2, Product
+from .forms import StudentForm, Student2Form, ProductForm
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+from django.contrib.auth import login, logout
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from django.views.decorators.http import require_POST
+
+
 
 
 def index(request):
@@ -153,9 +166,6 @@ def lab8_task7(request):
     return render(request, 'bookmodule/lab8_task7.html', {'cities': cities})
 
 # Lab 9 - Task 1
-from django.db.models import Sum, F, FloatField, ExpressionWrapper
-from django.shortcuts import render
-from .models import Book
 
 def lab9_task1(request):
     total = Book.objects.aggregate(total=Sum('quantity'))['total'] or 1
@@ -355,3 +365,196 @@ def lab10_part2_deletebook(request, id):
         book.delete()
 
     return redirect('/books/lab9_part2/listbooks')
+
+
+# Lab 11 - Task 1
+def lab11_task1(request):
+    students = Student.objects.all()
+    form = StudentForm()
+
+    if request.method == 'POST':
+        form = StudentForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect(request.path)
+
+    return render(request, 'bookmodule/lab11_task1.html', {
+        'students': students,
+        'form': form
+    })
+
+
+def lab11_edit_student(request, id):
+    student = get_object_or_404(Student, id=id)
+    form = StudentForm(instance=student)
+
+    if request.method == 'POST':
+        form = StudentForm(request.POST, instance=student)
+        if form.is_valid():
+            form.save()
+            return redirect('../..')
+
+    return render(request, 'bookmodule/lab11_form.html', {
+        'form': form
+    })
+
+
+def lab11_delete_student(request, id):
+    if request.method == 'POST':
+        get_object_or_404(Student, id=id).delete()
+    return redirect('../..')
+
+
+# Lab 11 - Task 2
+def lab11_task2(request):
+    students = Student2.objects.all()
+    form = Student2Form()
+
+    if request.method == 'POST':
+        form = Student2Form(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect(request.path)
+
+    return render(request, 'bookmodule/lab11_task2.html', {
+        'students': students,
+        'form': form
+    })
+
+
+def lab11_edit_student2(request, id):
+    student = get_object_or_404(Student2, id=id)
+    form = Student2Form(instance=student)
+
+    if request.method == 'POST':
+        form = Student2Form(request.POST, instance=student)
+        if form.is_valid():
+            form.save()
+            return redirect('../..')
+
+    return render(request, 'bookmodule/lab11_form.html', {
+        'form': form
+    })
+
+
+def lab11_delete_student2(request, id):
+    if request.method == 'POST':
+        get_object_or_404(Student2, id=id).delete()
+    return redirect('../..')
+
+
+# Lab 11 - Add Addresses
+def lab11_add_address(request, task):
+    if request.method == 'POST':
+        city = request.POST.get('city', '').strip()
+
+        if city and len(city) <= 100:
+            if task == 1:
+                Address.objects.get_or_create(city=city)
+            elif task == 2:
+                Address2.objects.get_or_create(city=city)
+
+    return redirect('../..')
+
+
+# Lab 11 - Task 3
+def lab11_task3(request):
+    products = Product.objects.all()
+    form = ProductForm()
+
+    if request.method == 'POST':
+        form = ProductForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect(request.path)
+
+    return render(request, 'bookmodule/lab11_task3.html', {
+        'products': products,
+        'form': form
+    })
+
+
+def lab11_edit_product(request, id):
+    product = get_object_or_404(Product, id=id)
+    form = ProductForm(instance=product)
+
+    if request.method == 'POST':
+        form = ProductForm(
+            request.POST, request.FILES, instance=product
+        )
+        if form.is_valid():
+            form.save()
+            return redirect('../..')
+
+    return render(request, 'bookmodule/lab11_form.html', {
+        'form': form
+    })
+
+
+def lab11_delete_product(request, id):
+    if request.method == 'POST':
+        get_object_or_404(Product, id=id).delete()
+    return redirect('../..')
+# Lab 12
+
+# Task 1 - Register
+def user_register(request):
+    form = UserCreationForm()
+
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'You have successfully registered.')
+            return redirect('/users/login')
+
+        messages.error(request, 'Registration failed.')
+
+    return render(request, 'bookmodule/register.html', {
+        'form': form
+    })
+
+
+# Task 2 - Login
+def user_login(request):
+    form = AuthenticationForm(request)
+
+    if request.method == 'POST':
+        form = AuthenticationForm(request, data=request.POST)
+
+        if form.is_valid():
+            login(request, form.get_user())
+            messages.success(request, 'Login successfully.')
+            return redirect('/books/lab11/task1/')
+
+        messages.error(request, 'Invalid username or password.')
+
+    return render(request, 'bookmodule/login.html', {
+        'form': form
+    })
+
+
+# Task 3 - Protect Lab 11 pages
+lab11_task1 = login_required(lab11_task1)
+lab11_task2 = login_required(lab11_task2)
+lab11_task3 = login_required(lab11_task3)
+
+lab11_edit_student = login_required(lab11_edit_student)
+lab11_delete_student = login_required(lab11_delete_student)
+
+lab11_edit_student2 = login_required(lab11_edit_student2)
+lab11_delete_student2 = login_required(lab11_delete_student2)
+
+lab11_add_address = login_required(lab11_add_address)
+
+lab11_edit_product = login_required(lab11_edit_product)
+lab11_delete_product = login_required(lab11_delete_product)
+
+
+# Task 4 - Logout
+@require_POST
+def user_logout(request):
+    logout(request)
+    messages.success(request, 'Logout successfully.')
+    return redirect('/users/login')

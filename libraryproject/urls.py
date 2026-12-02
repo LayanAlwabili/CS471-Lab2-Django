@@ -16,9 +16,23 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
+from django.conf import settings
+from django.conf.urls.static import static
+from apps.bookmodule import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('books/', include("apps.bookmodule.urls")),
-    path('users/', include("apps.usermodule.urls"))
+    path('users/', include("apps.usermodule.urls")),
+    # Lab 12
+    path('users/register', views.user_register, name='user_register'),
+    path('users/login', views.user_login, name='user_login'),
+    path('users/logout', views.user_logout, name='user_logout'),
 ]
+# Lab 11 - Task 3
+
+if settings.DEBUG:
+    urlpatterns += static(
+        settings.MEDIA_URL,
+        document_root=settings.MEDIA_ROOT
+    )
